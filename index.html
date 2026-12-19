@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RageLetter — The Campus Newsletter That Cares Too Much</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fixed top-right mute/unmute toggle (Web Audio API sound manager) -->
+  <button id="muteToggleBtn" class="mute-toggle-btn" type="button" aria-pressed="false" aria-label="Mute sound effects" title="Sound ON — click to mute">
+    <span id="muteIcon" aria-hidden="true">🔊</span>
+    <span id="muteLabel" class="mute-label">SFX On</span>
+  </button>
+
+  <!-- Sarcastic top notification banner (every 5th click) -->
+  <div id="topBanner" class="top-banner" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <!-- Toast stack -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Confetti canvas layer (gentle, non-flashing) -->
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Glass shard overlay for fake failure button shatter -->
+  <div id="shardLayer" class="shard-layer" aria-hidden="true"></div>
+
+  <!-- Main page shell -->
+  <div id="pageShell" class="page-shell">
+    <!-- HEADER -->
+    <header class="site-header gravity-item">
+      <div class="header-inner">
+        <button id="headerLogoBtn" class="logo-btn" type="button" aria-label="RageLetter logo — click for company history">
+          <span class="logo-mark" aria-hidden="true">RL</span>
+          <span class="logo-text">
+            <span class="logo-title">RageLetter</span>
+            <span class="logo-subtitle">Official Unofficial Campus Digest</span>
+          </span>
+        </button>
+
+        <div class="header-meta">
+          <button id="achievementsBtn" class="ghost-pill-btn" type="button">
+            Badges
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-grid">
+      <!-- CAMPUS POST -->
+      <article class="post-card gravity-item" aria-labelledby="postTitle">
+        <div class="post-eyebrow">
+          <span class="eyebrow-tag">Campus Dispatch</span>
+          <span class="eyebrow-date">Vol. 42 &middot; Issue 9 &middot; 2 min read (or 14 min to leave)</span>
+        </div>
+
+        <h1 id="postTitle" class="post-title">Canteen Introduces a 3rd Samosa Queue to Improve Vibes</h1>
+        <p class="post-byline">By <strong>The Committee for Circular Decisions</strong> &middot; Senior Synergy Correspondent</p>
+
+        <div class="post-body">
+          <p class="gravity-item">
+            After three semesters of brisk debate and one memorable PowerPoint titled
+            <em>&ldquo;Chutney Throughput: A Paradigm Shift,&rdquo;</em> the campus canteen has officially
+            opened a third samosa queue directly beside the first two queues. According to the Deputy
+            Vice-Coordinator of Queue Excellence, the new lane does not serve faster samosas, nor does
+            it carry extra mint chutney. Instead, it offers what officials proudly describe as
+            &ldquo;an innovative opportunity to stand slightly to the left.&rdquo;
+          </p>
+          <p class="gravity-item">
+            Early testers confirmed the line moved 0.4% faster during the rainy Tuesday rush, though
+            nobody could remember which lane ended near the spoons. A fourth queue dedicated solely to
+            people asking whether the samosas are fresh is expected to launch next Monday alongside a
+            mandatory satisfaction survey.
+          </p>
+        </div>
+
+        <!-- Table so Gravity Fall tumbles tables too -->
+        <div class="table-wrap gravity-item">
+          <table class="campus-table">
+            <thead>
+              <tr>
+                <th>Queue Lane</th>
+                <th>Wait Time</th>
+                <th>Chutney Status</th>
+                <th>Vibe Rating</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lane A (Original)</td>
+                <td>11 min</td>
+                <td>Mostly tamarind</td>
+                <td>Hopeful</td>
+              </tr>
+              <tr>
+                <td>Lane B (Express*)</td>
+                <td>14 min</td>
+                <td>Run out twice</td>
+                <td>Reflective</td>
+              </tr>
+              <tr>
+                <td>Lane C (New!)</td>
+                <td>11 min</td>
+                <td>Conceptual only</td>
+                <td>Synergistic</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="table-footnote">*Express refers to the speed of emotional realization, not food delivery.</p>
+        </div>
+
+        <div class="post-actions gravity-item">
+          <button id="likePostBtn" class="soft-action-btn water-btn" type="button">
+            👏 Clap Politely (<span id="clapCount">0</span>)
+          </button>
+          <button id="remindNeverBtn" class="soft-action-btn water-btn" type="button">
+            Remind Me Never
+          </button>
+          <button id="maybeLaterBtn" class="soft-action-btn water-btn" type="button">
+            Maybe Later
+          </button>
+        </div>
+      </article>
+
+      <!-- NEWSLETTER CARD -->
+      <aside class="newsletter-card gravity-item" aria-labelledby="newsletterTitle">
+        <div class="card-brand-row">
+          <button id="cardLogoBtn" class="card-logo-btn" type="button" aria-label="About RageLetter company history">
+            <span class="mini-seal" aria-hidden="true">📬</span>
+            <span>RageLetter Weekly</span>
+          </button>
+          <span class="vip-chip">0% OFF VIP</span>
+        </div>
+
+        <h2 id="newsletterTitle" class="card-title">Stay Perfectly Informed Forever</h2>
+        <p class="card-copy">
+          Join 4,812 students who forgot they signed up during freshers&rsquo; week and are now too polite to stop us.
+        </p>
+
+        <!-- Moving Button Arena -->
+        <div id="movingBtnArena" class="moving-arena">
+          <button id="keepSendingBtn" class="btn-giant-primary" type="button">
+            Keep Sending Emails!
+          </button>
+        </div>
+
+        <!-- 3 Confusing Checkboxes -->
+        <fieldset class="checkbox-group">
+          <legend class="sr-only">Subscription preferences</legend>
+
+          <label class="tricky-check">
+            <input id="chkDoubleNeg" type="checkbox" checked>
+            <span>Uncheck this box if you don&rsquo;t <strong>NOT</strong> want to receive emails.</span>
+          </label>
+
+          <label class="tricky-check">
+            <input id="chkSponsor" type="checkbox" checked>
+            <span>Decline to opt out of declining promotional canteen rumors.</span>
+          </label>
+
+          <label class="tricky-check">
+            <input id="chkDigest" type="checkbox" checked>
+            <span>Keep sending morning alerts only when I am definitely not trying to sleep.</span>
+          </label>
+        </fieldset>
+
+        <!-- Misleading Buttons -->
+        <div class="misleading-row">
+          <button id="fakeCloseBtn" class="btn-secondary mislead-btn" type="button" title="Definitely does what you expect">
+            Close
+          </button>
+          <button id="fakeCancelBtn" class="btn-outline mislead-btn" type="button" title="Suspiciously cheerful">
+            Cancel
+          </button>
+        </div>
+
+        <!-- Notification Guilt Trip -->
+        <div class="guilt-box" role="region" aria-label="Notification status">
+          <p class="guilt-title">Notification Status: Concerned</p>
+          <p class="guilt-text">
+            You haven&rsquo;t enabled notifications. How will we know you&rsquo;re okay?
+          </p>
+          <div class="guilt-actions">
+            <button id="enableNotifBtn" class="btn-small-warm" type="button">Reassure Us</button>
+            <button id="ignoreNotifBtn" class="btn-small-ghost water-btn" type="button">I&rsquo;m Fine, Thanks</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="siteFooter" class="site-footer gravity-item">
+      <div class="footer-top">
+        <!-- Patience Meter -->
+        <div class="patience-panel">
+          <div class="patience-header">
+            <span class="patience-label">Patience Meter</span>
+            <span id="patienceValue" class="patience-score">0 / 100</span>
+          </div>
+          <div class="patience-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="patienceBarWrap">
+            <div id="patienceFill" class="patience-fill"></div>
+          </div>
+          <p id="patienceMessage" class="patience-msg">You&rsquo;re having a peaceful day.</p>
+        </div>
+
+        <div class="footer-links">
+          <span id="footerPopupsClosed" class="footer-closed-count">Pop-ups closed: 0</span>
+          <span aria-hidden="true">&middot;</span>
+          <button id="openCookiesBtn" class="footer-link-btn" type="button">Cookie Preferences</button>
+          <span aria-hidden="true">&middot;</span>
+          <button id="openHelpBotFooterBtn" class="footer-link-btn" type="button">Need Support?</button>
+          <span aria-hidden="true">&middot;</span>
+          <button id="unsubscribeTriggerBtn" class="unsubscribe-link" type="button">Unsubscribe</button>
+        </div>
+      </div>
+
+      <p class="micro-disclaimer">
+        Disclaimer: RageLetter uses zero real cookies, zero localStorage, zero external trackers, and 100% genuine satire.
+        By reading this microscopic sentence you agree to admire our samosa journalism from a respectful emotional distance.
+      </p>
+    </footer>
+  </div>
+
+  <!-- HELPBOT LAUNCHER -->
+  <button id="helpBotLauncher" class="helpbot-launcher" type="button" aria-label="Open HelpBot chat">
+    <span class="bot-avatar" aria-hidden="true">🤖</span>
+    <span class="bot-launcher-label">HelpBot</span>
+    <span id="botUnreadDot" class="bot-unread-dot" aria-hidden="true">1</span>
+  </button>
+
+  <!-- HELPBOT CHAT PANEL -->
+  <section id="helpBotPanel" class="helpbot-panel" role="dialog" aria-labelledby="helpBotTitle" aria-hidden="true" hidden>
+    <div class="helpbot-header">
+      <div class="helpbot-title-wrap">
+        <span class="bot-avatar small" aria-hidden="true">🤖</span>
+        <div>
+          <h2 id="helpBotTitle" class="helpbot-title">HelpBot 3000</h2>
+          <p id="helpBotMood" class="helpbot-mood">Eager to politely misunderstand you</p>
+        </div>
+      </div>
+      <div class="helpbot-header-actions">
+        <button id="helpBotCloseBtn" class="popup-x helpbot-x" type="button" aria-label="Try to close HelpBot">×</button>
+      </div>
+    </div>
+
+    <div id="helpBotMessages" class="helpbot-messages" aria-live="polite"></div>
+
+    <div id="helpBotTyping" class="helpbot-typing" hidden>
+      HelpBot is typing<span class="typing-dots">...</span>
+    </div>
+
+    <div class="helpbot-quick-row">
+      <button class="quick-reply-btn" type="button" data-quick="Unsubscribe me please">Unsubscribe</button>
+      <button class="quick-reply-btn" type="button" data-quick="Close this chat">Close</button>
+      <button class="quick-reply-btn" type="button" data-quick="I need help">Need Help</button>
+    </div>
+
+    <div class="helpbot-human-row">
+      <button id="talkHumanBtn" class="talk-human-btn" type="button">Talk to a Human</button>
+      <button id="botGoodbyeBtn" class="bot-goodbye-btn" type="button" hidden>Goodbye</button>
+    </div>
+
+    <form id="helpBotForm" class="helpbot-form">
+      <input id="helpBotInput" type="text" placeholder="Say something..." autocomplete="off" aria-label="Message HelpBot">
+      <button class="helpbot-send-btn" type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- DYNAMIC POPUP / MODAL BACKDROP & LAYER -->
+  <div id="modalBackdrop" class="modal-backdrop" hidden></div>
+  <div id="popupLayer" class="popup-layer" aria-live="polite"></div>
+
+  <!-- FAKE FAILURE WHITE SCREEN -->
+  <section id="failureScreen" class="overlay-screen failure-screen" hidden aria-live="assertive">
+    <div class="failure-card">
+      <p class="failure-eyebrow">Well, That Escalated Quickly</p>
+      <h2 id="failureEmotionMsg" class="failure-title">Can we still meet?</h2>
+      <p class="failure-sub">
+        Your unsubscribe button shattered under the weight of our shared memories.
+        Every element on the page also decided to sit on the floor.
+      </p>
+      <button id="tryAgainBtn" class="btn-giant-primary try-again-btn" type="button">Try again</button>
+    </div>
+  </section>
+
+  <!-- "WE KNEW YOU'D COME BACK!!" SPLASH -->
+  <section id="comebackSplash" class="overlay-screen comeback-splash" hidden aria-live="assertive">
+    <h2 id="comebackText" class="comeback-title">We knew you&rsquo;d come back!!</h2>
+  </section>
+
+  <!-- 99% LOADER SCREEN -->
+  <section id="loaderScreen" class="overlay-screen loader-screen" hidden aria-live="polite">
+    <div class="loader-card">
+      <h2 class="loader-title">Processing unsubscribe request&hellip;</h2>
+      <p id="loaderStatusText" class="loader-sub">Negotiating with the samosa department...</p>
+      <div class="loader-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loaderBarWrap">
+        <div id="loaderFill" class="loader-fill"></div>
+      </div>
+      <p id="loaderPercent" class="loader-percent">0%</p>
+    </div>
+  </section>
+
+  <!-- DRAMATIC FAREWELL SCREEN -->
+  <section id="farewellScreen" class="overlay-screen farewell-screen" hidden aria-live="polite">
+    <div class="farewell-card">
+      <p class="farewell-violin" aria-hidden="true">♪ ♫ ♩</p>
+      <h2 class="farewell-quote">
+        &ldquo;Goodbye, dear reader. We&rsquo;ll never forget your open rate.&rdquo;
+      </h2>
+      <p class="farewell-note">
+        The inbox feels slightly quieter. The third samosa queue remembers your name.
+      </p>
+      <button id="farewellContinueBtn" class="btn-farewell" type="button">
+        Continue to Peace
+      </button>
+    </div>
+  </section>
+
+  <!-- FLASHLIGHT / LIGHTS-OUT MODE OVERLAY (lamp button created dynamically in JS) -->
+  <section id="flashlightOverlay" class="flashlight-overlay" hidden aria-live="polite">
+    <div id="flashlightMask" class="flashlight-mask"></div>
+    <div class="flashlight-caption">
+      <p id="darkSarcasmLine" class="dark-sarcasm-line">Oh no. The lights went out. What a surprise.</p>
+    </div>
+  </section>
+
+  <!-- PEACEFUL FINAL SCREEN -->
+  <section id="finalScreen" class="overlay-screen final-screen" hidden aria-live="polite">
+    <div class="final-card">
+      <p class="final-badge">All Cleared &amp; Unsubscribed</p>
+      <h1 class="final-title">You Made It to Peace.</h1>
+      <p class="final-copy">
+        No pop-ups. No reverse psychology. No urgent updates about the third samosa queue.
+        Take a deep breath and enjoy your miraculously quiet inbox.
+      </p>
+
+      <div id="finalStats" class="final-stats"></div>
+      <div id="finalAchievements" class="final-achievements"></div>
+
+      <div class="final-bottom-actions">
+        <button id="resetAllBtn" class="btn-reset" type="button">Reset</button>
+      </div>
+
+      <!-- Desi Newsletter Resurrection -->
+      <div class="resurrection-card">
+        <h2 class="resurrection-title">Would you like to subscribe to our Desi newsletter?</h2>
+        <p class="resurrection-copy">Fresh chai bulletins, extra samosa queue updates, zero regrets.</p>
+        <div class="resurrection-actions">
+          <button id="desiYesBtn1" class="btn-resurrect" type="button">Yes</button>
+          <button id="desiYesBtn2" class="btn-resurrect alt" type="button">Yes</button>
+        </div>
+        <p id="desiReply" class="desi-reply" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
